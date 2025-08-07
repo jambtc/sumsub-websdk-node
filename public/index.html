@@ -13,7 +13,7 @@
 
     <script>
         async function getNewAccessToken() {
-            const externalUserId = 'pippo-codice'; // oppure da login/DB
+            const externalUserId = crypto.randomUUID(); // oppure da login/DB
             const response = await fetch('/api/token', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
