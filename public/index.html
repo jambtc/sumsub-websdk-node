@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sumsub Node Demo</title>
+    <script src="https://static.sumsub.com/idensic/static/sns-websdk-builder.js"></script>
+</head>
+
+<body>
+    <h1>Verifica identità</h1>
+    <div id="sumsub-websdk-container"></div>
+
+    <script>
+        async function getNewAccessToken() {
+            const externalUserId = 'pippo-codice'; // oppure da login/DB
+            const response = await fetch('/api/token', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ externalUserId })
+            });
+            const data = await response.json();
+            return data.token;
+        }
+
+        getNewAccessToken().then(token => {
+            const sdk = snsWebSdk.init(token, getNewAccessToken)
+            .withConf({ lang: 'en', theme: 'dark' })
+            .withOptions({ adaptIframeHeight: true })
+            .on('idCheck.onStepCompleted', payload => console.log(payload))
+            .on('idCheck.onError', err => console.error(err))
+            .build();
+
+            sdk.launch('#sumsub-websdk-container');
+        });
+    </script>
+
+</body>
+
+</html>
